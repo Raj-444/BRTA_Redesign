@@ -125,7 +125,7 @@ export const HomePage = ({ onNavigate, onOpenGRS }) => {
                 <span aria-hidden="true" className="h-3 w-0.5 bg-[var(--color-border-soft)]" />
                 <a
                   href="tel:16107"
-                  className="inline-flex min-h-[36px] items-center text-[var(--ink)] underline decoration-2 underline-offset-4 hover:text-[var(--sign-red)]"
+                  className="inline-flex min-h-[44px] items-center text-[var(--ink)] underline decoration-2 underline-offset-4 hover:text-[var(--sign-red)]"
                 >
                   {t('হেল্পলাইন ১৬১০৭', 'Helpline 16107')}
                 </a>

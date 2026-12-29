@@ -49,7 +49,7 @@ export const Header = ({ currentPage, onNavigate }) => {
               href="https://bangladesh.gov.bd/"
               target="_blank"
               rel="noreferrer"
-              className="hidden min-h-[36px] items-center text-[var(--sign-yellow)] underline decoration-1 underline-offset-[3px] hover:text-white sm:inline-flex"
+              className="hidden min-h-[44px] items-center text-[var(--sign-yellow)] underline decoration-1 underline-offset-[3px] hover:text-white sm:inline-flex"
             >
               {lang === 'bn' ? 'জাতীয় তথ্য বাতায়ন' : 'National Portal'}
             </a>
@@ -72,7 +72,7 @@ export const Header = ({ currentPage, onNavigate }) => {
                   type="button"
                   onClick={() => setLang(l.id)}
                   aria-pressed={lang === l.id}
-                  className={`inline-flex min-h-[32px] min-w-[42px] items-center justify-center px-2 text-[11.5px] font-bold uppercase tracking-[0.06em] transition-colors ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-[11.5px] font-bold uppercase tracking-[0.06em] transition-colors ${
                     lang === l.id
                       ? 'bg-[var(--sign-yellow)] text-[var(--ink)]'
                       : 'text-[var(--sign-yellow)] hover:bg-[#2a2a2a]'

@@ -154,3 +154,39 @@ bands, a number-plate component, and Anek Bangla at width 87 for headlines.
 - No horizontal overflow at 1440 / 375
 - Frames verified uniform in-browser (8/8: radius 3px, `#10457A`)
 - Build: 423 KB JS / 129 KB gz · 47 KB CSS / 9 KB gz
+
+---
+
+## Addendum — remaining screens converted to signage (v3.1)
+
+The five screens that were still reading through legacy token aliases are now
+built on the `Sign*` primitives. No behaviour changed on any of them.
+
+| Screen | What changed |
+|---|---|
+| `Footer.jsx` | Card stack → information board: accountability rail of four sign plates (three white, emergency plate yellow field with black numerals), black footer field with dashed lane-separated link cells, black-headed notices-style columns, legal line. |
+| `InteractiveTools.jsx` | Rounded panel → one sign plate; `AnimatedTabs` → `SignTabs` (black filled cell); preset pills → square toggle cells; breakdown card → ruled panel with a black header bar and a yellow total plate; `StatefulButton` → `SignButton`; empty states → dashed sign outline. |
+| `DirectoryAndNotices.jsx` | Office cards → ruled list rows with a bordered phone plate; notices panel → headed board (black title bar, square filter cells, dashed row rules, bordered download cell, footer link row). |
+| `DrivingLicencePage.jsx` | Framer `Timeline` → a numbered route: black step badges, uppercase kicker, ruled separators; FAQ → ruled accordion with `inert` panels; sidebar → two plates (quick facts + yellow-headed checklist). **Dropping the Timeline removed framer-motion from this route, so the bundle fell 419 KB → 298 KB (gzip 128 → 88 KB).** |
+| `GRSModal.jsx` | Saved as a sign sheet: black header bar with yellow warning tile, sign fields, `SignButton` actions. Focus trap, Esc, inline plain-Bangla errors and `aria-invalid` wiring unchanged. |
+| `MobileBottomBar.jsx` | Four divided cells; active cell filled black with yellow icon/label. |
+
+**Also fixed while converting**
+- `SignButton` `sm` was 40px → 44px, so every sign button meets the target size.
+- Language pills 32px → 44px, identity-bar link 36px → 44px, hero helpline 36px → 44px.
+- `--rule` was `#d8d5cd` (nearly invisible dashed rules on white) → `#b9b6ac`.
+- Directory + notices anchor offset `scroll-mt-32` → `scroll-mt-[10rem]`; headings were landing under the sticky header on jump.
+- Notice category badge was red for `urgent` and black otherwise — read as two different meanings. Unified to one outlined badge.
+- Licence page claimed "১০০% অনলাইন (BSP)" next to a process that requires circle-office tests and biometrics → relabelled "আবেদন ও ফি / অনলাইন (BSP)".
+- Fee-calculator left column stretched to match the right, leaving a large void → `items-start`.
+
+**Verified after conversion**
+- axe-core WCAG 2.1 A+AA: 0 violations on home (29 passes), licence page (24), GRS sheet (29), desktop + 375px.
+- Interactive targets under 44px: 0 on every screen checked.
+- No horizontal overflow at 1440 / 375.
+- Build: 298 KB JS (88 KB gz) · 45 KB CSS (8.8 KB gz).
+
+**Dead code left in place:** `BentoGrid`, `BorderOrbit`, `FlipWords`, `FloatingDock`,
+`InfiniteMovingCards`, `PlaceholdersAndVanishInput`, `PointerHighlight`,
+`StatefulButton`, `StickyBanner`, `Timeline`, `AnimatedTabs`, `MagneticButton`
+are no longer imported by anything. Delete them if you want the tree clean.

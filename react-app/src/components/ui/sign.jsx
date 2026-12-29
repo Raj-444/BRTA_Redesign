@@ -186,7 +186,7 @@ export const SignButton = ({
       'bg-[var(--sign-red)] text-white border-[var(--ink)] shadow-[var(--shadow-plate-sm)] hover:shadow-[var(--shadow-plate)]',
   };
   const sizes = {
-    sm: 'min-h-[40px] px-3 py-1.5 text-[13px]',
+    sm: 'min-h-[44px] px-3 py-1.5 text-[13px]',
     md: 'min-h-[44px] px-4 py-2.5 text-[14px]',
     lg: 'min-h-[52px] px-6 py-3 text-[16px]',
   };

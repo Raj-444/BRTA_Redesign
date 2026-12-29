@@ -1,9 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, AlertCircle, CheckCircle2, Send } from 'lucide-react';
 import { useA11y } from '../context/A11yContext';
+import { SignIcon, SignButton, signInputClass } from './ui/sign';
 
 const EMPTY = { category: 'overfare', circle: 'dhk-1', phone: '', details: '' };
 
+/**
+ * Grievance (GRS) sheet — signage grammar.
+ * Behaviour is unchanged: focus trap, Esc to close, inline plain-Bangla field
+ * errors, aria-invalid / aria-describedby / role=alert. Only the surface
+ * language changed — hard-edged plate, sign header bar, sign buttons.
+ */
 export const GRSModal = ({ isOpen, onClose }) => {
   const { lang } = useA11y();
   const [submitted, setSubmitted] = useState(false);
@@ -13,7 +20,6 @@ export const GRSModal = ({ isOpen, onClose }) => {
   const dialogRef = useRef(null);
   const firstFieldRef = useRef(null);
 
-  // Esc to close + focus trap start
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
@@ -82,10 +88,9 @@ export const GRSModal = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  const fieldCls = (hasError) =>
-    `w-full rounded-[8px] border bg-[var(--color-bg)] px-3 py-2.5 text-sm text-[var(--color-text)] focus:outline-none ${
-      hasError ? 'border-[var(--red-500)]' : 'border-[var(--color-border-strong)] focus:border-[var(--primary-500)]'
-    }`;
+  const fieldCls = (hasError) => signInputClass(hasError);
+
+  const labelCls = 'mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-text)]';
 
   return (
     <div
@@ -93,28 +98,29 @@ export const GRSModal = ({ isOpen, onClose }) => {
       aria-modal="true"
       aria-labelledby="grs-modal-title"
       aria-describedby="grs-modal-desc"
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4 print:hidden"
+      className="fixed inset-0 z-[120] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4 print:hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) resetAndClose();
       }}
     >
       <div
         ref={dialogRef}
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-elevated sm:rounded-[20px] sm:p-6"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto border-2 border-[var(--ink)] bg-[var(--color-surface)] shadow-[var(--shadow-plate)] sm:max-w-xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] pb-4">
+        {/* header bar */}
+        <div className="flex items-start justify-between gap-4 border-b-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--red-50)] text-[var(--red-500)]">
-              <AlertCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-            </div>
+            <SignIcon size={34} className="!border-[var(--sign-yellow)] !bg-[var(--sign-yellow)]">
+              <AlertCircle size={17} strokeWidth={2.4} />
+            </SignIcon>
             <div>
-              <h2 id="grs-modal-title" className="text-lg font-bold text-[var(--color-text)]">
-                {lang === 'bn' ? 'অভিযোগ দাখিল (GRS)' : 'Submit Grievance (GRS)'}
+              <h2 id="grs-modal-title" className="text-[15px] font-extrabold uppercase leading-tight tracking-[0.02em] text-[var(--color-surface)]">
+                {lang === 'bn' ? 'অভিযোগ দাখিল (GRS)' : 'Submit grievance (GRS)'}
               </h2>
-              <p id="grs-modal-desc" className="text-xs text-[var(--color-text-secondary)]">
+              <p id="grs-modal-desc" className="mt-0.5 text-[11.5px] text-[#b9b7b0]">
                 {lang === 'bn'
                   ? 'অতিরিক্ত ভাড়া, দালাল বা সেবা বিলম্বের অভিযোগ জানান'
-                  : 'Report overcharging, middlemen, or service delays directly'}
+                  : 'Report overcharging, middlemen, or service delays'}
               </p>
             </div>
           </div>
@@ -122,38 +128,34 @@ export const GRSModal = ({ isOpen, onClose }) => {
             type="button"
             onClick={resetAndClose}
             aria-label={lang === 'bn' ? 'ফর্ম বন্ধ করুন' : 'Close form'}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg)] hover:text-[var(--color-text)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-transparent text-[var(--color-surface)] transition-colors hover:border-[var(--sign-yellow)] hover:text-[var(--sign-yellow)]"
           >
-            <X size={20} strokeWidth={1.75} aria-hidden="true" />
+            <X size={20} strokeWidth={2.4} aria-hidden="true" />
           </button>
         </div>
 
         {submitted ? (
-          <div className="py-8 text-center" role="status" aria-live="polite">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary-bg)] text-[var(--color-primary)]">
-              <CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" />
+          <div className="px-5 py-8 text-center" role="status" aria-live="polite">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center border-2 border-[var(--ink)] bg-[var(--sign-yellow)] text-[var(--ink)]">
+              <CheckCircle2 size={24} strokeWidth={2.6} aria-hidden="true" />
             </div>
-            <h3 className="text-lg font-bold text-[var(--color-text)]">
-              {lang === 'bn' ? 'অভিযোগ সফলভাবে গৃহীত হয়েছে' : 'Grievance Submitted Successfully'}
+            <h3 className="text-[17px] font-extrabold uppercase leading-tight text-[var(--color-text)]">
+              {lang === 'bn' ? 'অভিযোগ সফলভাবে গৃহীত হয়েছে' : 'Grievance submitted'}
             </h3>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+            <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-[1.6] text-[var(--color-text-secondary)]">
               {lang === 'bn'
                 ? 'ট্র্যাকিং নম্বর: GRS-2026-9041 — ৩ কর্মদিবসের মধ্যে এসএমএস আপডেট পাবেন।'
-                : 'Tracking ID: GRS-2026-9041 — You will receive an SMS update within 3 working days.'}
+                : 'Tracking ID: GRS-2026-9041 — you will receive an SMS update within 3 working days.'}
             </p>
-            <button
-              type="button"
-              onClick={resetAndClose}
-              className="hc-invert mt-6 min-h-[44px] rounded-[8px] bg-[var(--color-primary)] px-6 py-2.5 text-sm font-bold text-white hover:bg-[var(--color-primary-hover)]"
-            >
+            <SignButton type="button" variant="primary" size="md" className="mt-5" onClick={resetAndClose}>
               {lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
-            </button>
+            </SignButton>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
             <div>
-              <label htmlFor="grs-category" className="mb-1 block text-xs font-bold text-[var(--color-text)]">
-                {lang === 'bn' ? 'অভিযোগের ধরন' : 'Complaint Category'}
+              <label htmlFor="grs-category" className={labelCls}>
+                {lang === 'bn' ? 'অভিযোগের ধরন' : 'Complaint category'}
               </label>
               <select
                 id="grs-category"
@@ -161,17 +163,17 @@ export const GRSModal = ({ isOpen, onClose }) => {
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
                 className={fieldCls(false)}
               >
-                <option value="overfare">{lang === 'bn' ? 'বাস / সিএনজি অতিরিক্ত ভাড়া আদায়' : 'Bus / CNG Overcharging'}</option>
-                <option value="dl_delay">{lang === 'bn' ? 'ড্রাইভিং লাইসেন্স বা স্মার্ট কার্ড বিলম্ব' : 'Driving Licence / Smart Card Delay'}</option>
-                <option value="fitness">{lang === 'bn' ? 'ফিটনেস / রেজিস্ট্রেশন সেবা হয়রানি' : 'Fitness / Registration Service Issue'}</option>
-                <option value="other">{lang === 'bn' ? 'অন্যান্য অভিযোগ' : 'Other Complaint'}</option>
+                <option value="overfare">{lang === 'bn' ? 'বাস / সিএনজি অতিরিক্ত ভাড়া আদায়' : 'Bus / CNG overcharging'}</option>
+                <option value="dl_delay">{lang === 'bn' ? 'ড্রাইভিং লাইসেন্স বা স্মার্ট কার্ড বিলম্ব' : 'Licence / smart card delay'}</option>
+                <option value="fitness">{lang === 'bn' ? 'ফিটনেস / রেজিস্ট্রেশন সেবা হয়রানি' : 'Fitness / registration service issue'}</option>
+                <option value="other">{lang === 'bn' ? 'অন্যান্য অভিযোগ' : 'Other complaint'}</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="grs-phone" className="mb-1 block text-xs font-bold text-[var(--color-text)]">
-                {lang === 'bn' ? 'মোবাইল নম্বর' : 'Mobile Number'}
-                <span className="ml-1 font-normal text-[var(--color-text-muted)]">
+              <label htmlFor="grs-phone" className={labelCls}>
+                {lang === 'bn' ? 'মোবাইল নম্বর' : 'Mobile number'}
+                <span className="ml-1 font-mono font-normal tracking-normal text-[var(--color-text-muted)]">
                   {lang === 'bn' ? '(১১ ডিজিট)' : '(11 digits)'}
                 </span>
               </label>
@@ -190,19 +192,19 @@ export const GRSModal = ({ isOpen, onClose }) => {
                   setForm({ ...form, phone: e.target.value });
                   if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                 }}
-                className={fieldCls(attempted && !!errors.phone)}
+                className={`${fieldCls(attempted && !!errors.phone)} font-mono tracking-[0.04em]`}
               />
               {attempted && errors.phone && (
-                <p id="grs-phone-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-[var(--red-500)]">
-                  <AlertCircle size={14} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <p id="grs-phone-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-[12px] font-bold text-[var(--sign-red)]">
+                  <AlertCircle size={14} strokeWidth={2.4} className="mt-0.5 shrink-0" aria-hidden="true" />
                   {errors.phone}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="grs-details" className="mb-1 block text-xs font-bold text-[var(--color-text)]">
-                {lang === 'bn' ? 'বিস্তারিত বিবরণ (গাড়ির নম্বর / সার্কেল উল্লেখ করুন)' : 'Details (Include vehicle number / circle)'}
+              <label htmlFor="grs-details" className={labelCls}>
+                {lang === 'bn' ? 'বিস্তারিত (গাড়ির নম্বর / সার্কেল)' : 'Details (vehicle no. / circle)'}
               </label>
               <textarea
                 id="grs-details"
@@ -217,38 +219,31 @@ export const GRSModal = ({ isOpen, onClose }) => {
                 }}
                 placeholder={lang === 'bn'
                   ? 'ঘটনার তারিখ, স্থান ও সংক্ষিপ্ত বিবরণ লিখুন…'
-                  : 'Enter date, location, and brief summary…'}
-                className={fieldCls(attempted && !!errors.details)}
+                  : 'Enter date, location and brief summary…'}
+                className={`${fieldCls(attempted && !!errors.details)} leading-[1.6]`}
               />
               {attempted && errors.details && (
-                <p id="grs-details-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-semibold text-[var(--red-500)]">
-                  <AlertCircle size={14} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <p id="grs-details-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-[12px] font-bold text-[var(--sign-red)]">
+                  <AlertCircle size={14} strokeWidth={2.4} className="mt-0.5 shrink-0" aria-hidden="true" />
                   {errors.details}
                 </p>
               )}
             </div>
 
-            <p className="text-[11px] text-[var(--color-text-muted)]">
+            <p className="text-[11.5px] text-[var(--color-text-muted)]">
               {lang === 'bn'
                 ? 'আপনার নম্বর শুধু অভিযোগের আপডেট পাঠানোর জন্য ব্যবহৃত হবে।'
                 : 'Your number is used only to send complaint status updates.'}
             </p>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={resetAndClose}
-                className="min-h-[44px] rounded-[8px] border border-[var(--color-border-strong)] px-4 py-2 text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg)]"
-              >
+            <div className="flex items-center justify-end gap-2 border-t-2 border-[var(--ink)] pt-4">
+              <SignButton type="button" variant="ghost" size="md" onClick={resetAndClose}>
                 {lang === 'bn' ? 'বাতিল' : 'Cancel'}
-              </button>
-              <button
-                type="submit"
-                className="hc-invert inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[var(--color-primary)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--color-primary-hover)]"
-              >
-                <Send size={16} strokeWidth={1.75} aria-hidden="true" />
-                {lang === 'bn' ? 'অভিযোগ জমা দিন' : 'Submit Report'}
-              </button>
+              </SignButton>
+              <SignButton type="submit" variant="primary" size="md">
+                <Send size={15} strokeWidth={2.6} aria-hidden="true" />
+                {lang === 'bn' ? 'অভিযোগ জমা দিন' : 'Submit report'}
+              </SignButton>
             </div>
           </form>
         )}

@@ -133,7 +133,7 @@ export const NationalPortalFooter = () => {
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <a
               href="tel:16107"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border-2 border-[var(--sign-yellow)] px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--sign-yellow)] transition-colors hover:bg-[var(--sign-yellow)] hover:text-[var(--ink)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border-2 border-[var(--sign-yellow)] px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--sign-yellow)] transition-colors hover:bg-[var(--sign-yellow)] hover:text-[var(--ink)]"
             >
               <Phone size={14} strokeWidth={2.4} aria-hidden="true" />
               ১৬১০৭
@@ -142,7 +142,7 @@ export const NationalPortalFooter = () => {
               href="https://grs.gov.bd/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-sm)] border-2 border-[var(--color-surface)] px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--color-surface)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--ink)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border-2 border-[var(--color-surface)] px-3 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--color-surface)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--ink)]"
             >
               <MessageSquareWarning size={14} strokeWidth={2.4} aria-hidden="true" />
               {lang === 'bn' ? 'অভিযোগ (GRS)' : 'Complaint (GRS)'}
