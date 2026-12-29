@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRTA Motion Edition | Redesign Challenge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Motion (Framer Motion) CDN -->
+    <script type="module">
+        import { animate, scroll, spring, stagger } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+        window.Motion = { animate, scroll, spring, stagger };
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B3F',
+                        accent: '#C8A951',
+                        navy: '#061b31',
+                        slate: '#64748d',
+                    },
+                    fontFamily: {
+                        sans: ['Source Sans 3', 'Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        .motion-card {
+            background: #ffffff;
+            box-shadow: 0px 0px 0px 1px rgba(0,0,0,0.05), 0px 10px 20px -5px rgba(0,0,0,0.03);
+            border-radius: 24px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .motion-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0px 30px 60px -12px rgba(50,50,93,0.15), 0px 18px 36px -18px rgba(0,0,0,0.1);
+        }
+
+        .glass-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .shimmer-btn:hover::after {
+            left: 120%;
+            top: 120%;
+        }
+
+        .gradient-mesh {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(155,100%,98%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(45,100%,99%,1) 0, transparent 50%),
+                radial-gradient(at 50% 50%, hsla(155,100%,99%,1) 0, transparent 50%);
+        }
+
+        /* Initial hidden states for Motion entrance */
+        .reveal { opacity: 0; transform: translateY(20px); }
+    </style>
+</head>
+<body class="font-sans text-navy">
+
+    <div class="gradient-mesh"></div>
+
+    <!-- Accessibility Side-Dock -->
+    <div id="a11y-dock" class="fixed right-6 top-1/2 -translate-y-1/2 z-[200] flex flex-col gap-3">
+        <button class="w-12 h-12 bg-white shadow-xl rounded-2xl flex items-center justify-center hover:bg-primary hover:text-white transition-all group reveal" title="Contrast">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+        <button class="w-12 h-12 bg-white shadow-xl rounded-2xl flex items-center justify-center hover:bg-primary hover:text-white transition-all reveal" title="Text Size">
+            <span class="font-bold text-lg">A+</span>
+        </button>
+    </div>
+
+    <!-- Nav -->
+    <header class="glass-header sticky top-0 z-[100]">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="https://brta.gov.bd/themes/pms_default/images/logo.png" class="h-10 w-auto" alt="Logo">
+                <div class="hidden sm:block">
+                    <h1 class="text-xl font-black text-primary tracking-tighter leading-none uppercase">BRTA</h1>
+                    <p class="text-[9px] font-bold text-slate tracking-[0.3em] mt-1">Digital Sheba</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate/80">
+                <a href="#" class="text-primary hover:text-primary transition-colors">সেবা সমূহ</a>
+                <a href="#" class="hover:text-primary transition-colors">ফি ক্যালকুলেটর</a>
+                <a href="#" class="hover:text-primary transition-colors">নোটিশ</a>
+                <a href="#" class="hover:text-primary transition-colors">যোগাযোগ</a>
+                <div class="h-4 w-[1px] bg-slate/20"></div>
+                <button class="px-6 py-2.5 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all shimmer-btn">
+                    লগইন / সাইনআপ
+                </button>
+            </nav>
+            <button class="lg:hidden p-2 text-primary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 pt-24 pb-32">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="space-y-10">
+                    <div class="space-y-4">
+                        <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-black tracking-widest uppercase reveal">Task-First Innovation</span>
+                        <h2 class="text-6xl sm:text-7xl font-light tracking-tight leading-[0.95] text-navy reveal">
+                            সড়ক পরিবহন সেবা এখন <br>
+                            <span class="font-black text-primary italic">এক ক্লিকেই।</span>
+                        </h2>
+                        <p class="text-xl text-slate max-w-lg leading-relaxed reveal">
+                            বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষের সকল ডিজিটাল সেবা এখন একটি আধুনিক এবং স্মার্ট প্ল্যাটফর্মে। 
+                        </p>
+                    </div>
+
+                    <div class="relative max-w-xl reveal">
+                        <input type="text" placeholder="সার্ভিস খুঁজুন... (উদা: ড্রাইভিং লাইসেন্স)" class="w-full px-8 py-6 bg-white border border-slate/10 shadow-2xl rounded-[32px] outline-none focus:ring-4 focus:ring-primary/5 text-lg font-medium transition-all">
+                        <button class="absolute right-3 top-3 bg-primary text-white p-4 rounded-[24px] hover:shadow-xl transition-all hover:scale-105 active:scale-95 shimmer-btn">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-8 reveal">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-300"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-400"></div>
+                        </div>
+                        <p class="text-sm font-bold text-slate tracking-tight">
+                            <span class="text-navy font-black">৫০+ লাখ</span> নাগরিক সেবা গ্রহণ করছেন
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative hidden lg:block reveal">
+                    <!-- Dynamic Graphic -->
+                    <div class="w-[500px] h-[500px] bg-primary/5 rounded-full absolute -top-10 -right-10 blur-3xl animate-pulse"></div>
+                    <div class="relative z-10 motion-card p-1 bg-gradient-to-br from-primary/20 to-accent/20">
+                        <div class="bg-white rounded-[23px] p-8 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate/5 pb-4">
+                                <h3 class="font-black text-xs uppercase tracking-[0.2em] text-slate">Popular Services</h3>
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                                </div>
+                            </div>
+                            <!-- Mock List -->
+                            <div class="space-y-3">
+                                <div class="p-4 bg-primary/5 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-primary transition-all">
+                                    <span class="font-bold group-hover:text-white">ড্রাইভিং লাইসেন্স নবায়ন</span>
+                                    <svg class="w-5 h-5 text-primary group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-primary transition-all">
+                                    <span class="font-bold group-hover:text-white">মোটরযান মালিকানা বদলী</span>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-primary transition-all">
+                                    <span class="font-bold group-hover:text-white">ফিটনেস অ্যাপয়েন্টমেন্ট</span>
+                                    <svg class="w-5 h-5 text-slate-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staggered Cards Section -->
+        <section class="bg-navy py-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center space-y-4 mb-24">
+                    <h3 class="text-accent font-black uppercase tracking-[0.3em] text-xs reveal">Fast-Track Services</h3>
+                    <h2 class="text-4xl sm:text-5xl font-light text-white reveal">সব তথ্য এখন <span class="font-black italic">গোপনে নয়, প্রকাশ্যে।</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Task Card 1 -->
+                    <div class="motion-card bg-white/5 border border-white/10 p-10 space-y-8 reveal group hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 bg-accent rounded-3xl flex items-center justify-center text-navy shadow-2xl shadow-accent/20 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-2xl font-bold text-white">ফি ক্যালকুলেটর</h4>
+                            <p class="text-slate/80 leading-relaxed">পিডিএফ ফাইল খোঁজা বন্ধ করুন। এখন রিয়েল-টাইমে আপনার সেবার ফি হিসাব করুন।</p>
+                            <a href="#" class="inline-flex items-center gap-2 text-accent font-black uppercase text-xs tracking-widest hover:gap-4 transition-all">হিসাব শুরু করুন <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+                        </div>
+                    </div>
+                    <!-- Task Card 2 -->
+                    <div class="motion-card bg-white/5 border border-white/10 p-10 space-y-8 reveal group hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 bg-primary rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-primary/20 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-2xl font-bold text-white">স্ট্যাটাস চেক</h4>
+                            <p class="text-slate/80 leading-relaxed">আপনার ড্রাইভিং লাইসেন্স বা গাড়ির নিবন্ধনের বর্তমান অবস্থা জানুন মুহূর্তেই।</p>
+                            <a href="#" class="inline-flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:gap-4 transition-all">চেক করুন <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+                        </div>
+                    </div>
+                    <!-- Task Card 3 -->
+                    <div class="motion-card bg-white/5 border border-white/10 p-10 space-y-8 reveal group hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 bg-slate rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-slate/20 group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-2xl font-bold text-white">নিকটস্থ অফিস</h4>
+                            <p class="text-slate/80 leading-relaxed">আপনার বর্তমান অবস্থানের নিকটবর্তী সার্কেল অফিস খুঁজে বের করুন ম্যাপের সাহায্যে।</p>
+                            <a href="#" class="inline-flex items-center gap-2 text-slate-300 font-black uppercase text-xs tracking-widest hover:gap-4 transition-all">লোকেশন দেখুন <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-slate/5 text-center">
+        <p class="text-[10px] font-black uppercase tracking-[0.4em] text-slate/40">BRTA Digital Transformation &copy; 2026</p>
+    </footer>
+
+    <!-- Initializations for Motion -->
+    <script type="module">
+        // Wait for page to be ready and Motion to load
+        window.addEventListener('load', () => {
+            const { animate, stagger, spring } = window.Motion;
+
+            // Entrance reveal animation
+            animate(".reveal", 
+                { opacity: 1, y: 0 }, 
+                { 
+                    delay: stagger(0.1),
+                    duration: 0.8,
+                    easing: [0.175, 0.885, 0.32, 1] 
+                }
+            );
+
+            // Shimmer button hover scale
+            document.querySelectorAll('.shimmer-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => animate(btn, { scale: 1.02 }));
+                btn.addEventListener('mouseleave', () => animate(btn, { scale: 1 }));
+            });
+
+            // Card Entrance Stagger (Wait for initial reveal)
+            setTimeout(() => {
+                animate(".motion-card", 
+                    { opacity: 1, scale: 1 }, 
+                    { delay: stagger(0.15) }
+                );
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+@import './styles/design-tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Bangla-first stack. Hind Siliguri carries Bengali conjuncts and matras;
+       Latin fallback covers codes, digits and English toggle. */
+    font-family: var(--font-bangla);
+    line-height: var(--leading-bangla);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    line-height: 1.75;
+    font-size: 16.5px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  /* Signage headlines: condensed width + tight tracking + heavy weight.
+     Anek Bangla exposes a width axis (75–125); 87 is the signage cut. */
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+    font-variation-settings: 'wdth' 87;
+    font-weight: 800;
+  }
+  h4 {
+    letter-spacing: 0.02em;
+    font-weight: 700;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes brta-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brta-marquee {
+  animation: brta-marquee var(--marquee-duration, 44s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-brta-marquee {
+    animation: none;
+  }
+}
+
+.bg-sage-mist {
+  background: var(--grad-sage-mist);
+}
+
+.bg-warm-paper {
+  background: var(--grad-warm-paper);
+}
+
+.bg-lagoon-deep {
+  background: var(--grad-lagoon-deep);
+}
+
+.high-contrast .bg-sage-mist,
+.high-contrast .bg-warm-paper,
+.high-contrast .bg-lagoon-deep {
+  background: var(--color-surface) !important;
+}
+
+/* Smooth editorial link & button transitions */
+.transition-editorial {
+  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* ==========================================================================
+   Motion utilities (CSS-only so content can never stall mid-animation)
+   ========================================================================== */
+.motion-lift {
+  transition: transform 200ms var(--ease-editorial);
+  will-change: transform;
+}
+.motion-lift:hover {
+  transform: translate3d(0, calc(var(--lift, 3px) * -1), 0);
+}
+.motion-lift:active {
+  transform: none;
+}
+
+@keyframes brta-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.motion-panel {
+  animation: brta-panel-in 240ms var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-lift,
+  .motion-lift:hover,
+  .motion-lift:active {
+    transform: none !important;
+    transition: none !important;
+  }
+  .motion-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

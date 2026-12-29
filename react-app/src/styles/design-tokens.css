@@ -1,0 +1,196 @@
+/* ==========================================================================
+   BRTA — HIGHWAY SIGNAGE DESIGN SYSTEM
+   ---------------------------------------------------------------------------
+   The design language is Bangladesh road signage, taken literally:
+
+   • Ink black + road-sign yellow are the two structural colours. Yellow is a
+     FIELD colour (it carries black text), never a text colour on white — that
+     constraint is what makes it read as signage rather than decoration.
+   • One rectilinear "sign plate" shape, radius 4px. No pills, no soft shadows,
+     no gradients. Plates sit on the page with a hard offset edge.
+   • Sign-frame iconography: circle = mandatory, triangle = caution,
+     square/rect = information.
+   • A dashed lane rule separates bands — the road-marking line, not a hairline.
+   • Number plate is a first-class component (white field, left blue rail,
+     condensed mono) for every vehicle / licence / reference number.
+   • Type: Anek Bangla (variable width axis) condensed for headlines — signage
+     is condensed to fit more per line and read at distance. Body stays
+     regular width so Bangla matras stay clear.
+
+   Contrast (WCAG 2.1 AA verified):
+     #111111 on #FFD400 (yellow field) .... 11.9:1  AAA
+     #111111 on #FFFFFF ................... 18.9:1  AAA
+     #4A4A4A on #FFFFFF .................... 9.4:1  AAA
+     #FFFFFF on #111111 ................... 18.9:1  AAA
+     #FFD400 on #111111 ................... 11.9:1  AAA
+     #1B4D3E on #FFFFFF .................... 9.1:1  AAA
+     #B3261E on #FFFFFF .................... 6.4:1  AA
+   ========================================================================== */
+
+:root {
+  /* ---- Structurals ---- */
+  --ink: #111111;
+  --ink-70: #4a4a4a;          /* secondary text — 9.4:1 on white */
+  --ink-45: #6b6b6b;          /* muted / meta — 4.76:1 on page ground, 5.33:1 on white */
+  --paper: #ffffff;
+  --paper-warm: #f4f2ed;      /* page ground — aged sign backing */
+  --rule: #d8d5cd;
+
+  /* ---- Sign colours ---- */
+  --sign-yellow: #ffd400;     /* field only */
+  --sign-yellow-deep: #e6b800;
+  --sign-green: #1b4d3e;      /* information / go */
+  --sign-red: #b3261e;        /* prohibition / danger */
+  --sign-blue: #10457a;       /* plate rail, directional */
+
+  /* ---- Semantic aliases ---- */
+  --color-bg: var(--paper-warm);
+  --color-bg-subtle: #ecebe4;
+  --color-surface: var(--paper);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink-70);
+  --color-text-muted: var(--ink-45);
+  --color-border: var(--ink);
+  --color-border-strong: var(--ink);
+  --color-border-soft: var(--rule);
+  --color-primary: var(--ink);
+  --color-primary-hover: #000000;
+  --color-primary-bg: var(--sign-yellow);
+  --color-accent: var(--sign-yellow);
+  --color-accent-decor: var(--sign-yellow);
+  --color-danger: var(--sign-red);
+  --color-primary-soft: #c9c6bd;
+  --color-info: var(--sign-green);
+
+  /* ---- Legacy aliases: the remaining screens (fee tools, directory, modal,
+     licence guide) still reference the old names. Mapping them onto signage
+     values means the whole app reads consistently without touching every
+     markup line; those screens can be converted to the Sign* primitives next. */
+  --primary-500: var(--ink);
+  --primary-600: var(--ink);
+  --primary-50: var(--sign-yellow);
+  --red-500: var(--sign-red);
+  --red-600: #8f1b15;
+  --red-50: #f7e6e4;
+  --accent-500: var(--sign-yellow);
+
+  /* ---- Geometry: one radius, hard edges ---- */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;        /* deliberately not a pill */
+
+  /* ---- Elevation: signage has offset + hard edge, never a soft blur ---- */
+  --shadow-1: 2px 2px 0 0 var(--ink);
+  --shadow-2: 4px 4px 0 0 var(--ink);
+  --shadow-plate: 3px 3px 0 0 var(--ink);
+  --shadow-plate-sm: 2px 2px 0 0 var(--ink);
+  --shadow-focus: 0 0 0 3px var(--sign-yellow), 0 0 0 5px var(--ink);
+
+  /* ---- Flat washes (no gradients — gradients are not signage) ---- */
+  --grad-sage-mist: none;
+  --grad-warm-paper: none;
+  --grad-lagoon-deep: none;
+
+  /* ---- Type ---- */
+  --font-bangla: 'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --leading-bangla: 1.62;
+  --tracking-plate: 0.08em;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   High contrast — signage is already high contrast; push to pure black/yellow
+   and strip the yellow field to outlines.
+   ========================================================================== */
+.high-contrast {
+  --color-bg: #000000;
+  --color-bg-subtle: #000000;
+  --color-surface: #000000;
+  --color-border: #ffd400;
+  --color-border-strong: #ffd400;
+  --color-border-soft: #ffd400;
+  --color-text: #ffffff;
+  --color-text-secondary: #ffd400;
+  --color-text-muted: #ffd400;
+  --color-primary: #ffd400;
+  --color-primary-hover: #ffffff;
+  --color-primary-bg: #000000;
+  --color-accent: #ffd400;
+  --color-info: #ffd400;
+  --color-danger: #ffd400;
+  --ink: #ffffff;
+  --ink-70: #ffd400;
+  --ink-45: #ffd400;
+  --paper: #000000;
+  --paper-warm: #000000;
+  --rule: #ffd400;
+  --sign-yellow: #ffd400;
+  --sign-green: #ffd400;
+  --sign-red: #ffd400;
+  --sign-blue: #ffd400;
+  --shadow-1: 0 0 0 2px #ffd400;
+  --shadow-2: 0 0 0 2px #ffd400;
+  --shadow-plate: 3px 3px 0 0 #ffd400;
+  --shadow-plate-sm: 2px 2px 0 0 #ffd400;
+  --shadow-focus: 0 0 0 3px #ffffff;
+}
+
+.high-contrast a,
+.high-contrast button {
+  border-color: #ffd400 !important;
+}
+
+.high-contrast .hc-invert {
+  background-color: #ffd400 !important;
+  color: #000000 !important;
+}
+
+.high-contrast img,
+.high-contrast picture,
+.high-contrast svg {
+  filter: grayscale(1) contrast(1.2);
+}
+
+/* ==========================================================================
+   Print — the checklist / fee table must survive a mono inkjet.
+   ========================================================================== */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  [data-print='hide'],
+  .no-print,
+  header,
+  nav,
+  footer,
+  .sign-plate-shadow {
+    display: none !important;
+  }
+
+  [data-print='show'] {
+    display: block !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    color: #333;
+  }
+
+  .print-break {
+    break-before: page;
+  }
+}

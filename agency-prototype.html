@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRTA Redesign | Agency-Grade Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Noto+Sans+Bengali:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Stripe & Vercel Palette adapted for BRTA Green */
+            --color-primary: #006B3F;
+            --color-primary-hover: #005533;
+            --color-accent: #C8A951;
+            --color-navy: #061b31;
+            --color-slate: #64748d;
+            --color-border: #e5edf5;
+            
+            /* Shadows: Stripe Blue-Tinted */
+            --shadow-stripe: rgba(50,50,93,0.15) 0px 30px 60px -12px, rgba(0,0,0,0.1) 0px 18px 36px -18px;
+            --shadow-vercel: 0px 0px 0px 1px rgba(0,0,0,0.08), 0px 2px 2px rgba(0,0,0,0.04);
+        }
+
+        body {
+            font-family: 'Source Sans 3', 'Noto Sans Bengali', sans-serif;
+            background-color: #ffffff;
+            color: var(--color-navy);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Stripe Signature Headline Style: Light Weight, Tight Tracking */
+        .headline-300 {
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            color: var(--color-navy);
+        }
+
+        /* Vercel Shadow-as-Border */
+        .card-vercel {
+            box-shadow: var(--shadow-vercel);
+            border-radius: 8px;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .card-vercel:hover {
+            box-shadow: var(--shadow-stripe);
+            transform: translateY(-2px);
+        }
+
+        .btn-stripe {
+            background: var(--color-primary);
+            color: #fff;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,107,63,0.15);
+            transition: all 0.15s ease;
+        }
+
+        .btn-stripe:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 7px 14px rgba(0,107,63,0.2);
+        }
+
+        .mesh-gradient {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(155,100%,96%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(45,100%,98%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(155,100%,97%,1) 0, transparent 50%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="mesh-gradient">
+
+    <!-- Gov Header -->
+    <div class="h-10 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-8 text-xs font-medium sticky top-0 z-[100]">
+        <div class="flex items-center gap-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_Seal_of_Bangladesh.svg" class="h-4" alt="">
+            <span class="text-slate-500">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="#" class="text-slate-400 hover:text-navy transition-colors">জাতীয় তথ্য বাতায়ন</a>
+            <div class="h-3 w-[1px] bg-slate-200"></div>
+            <button class="font-bold text-primary-600">English</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="py-6 px-8 flex items-center justify-between max-w-7xl mx-auto">
+        <div class="flex items-center gap-4">
+            <img src="https://brta.gov.bd/themes/pms_default/images/logo.png" class="h-12" alt="BRTA">
+            <div>
+                <h1 class="text-xl font-black text-primary-600 tracking-tight leading-none">BRTA REDESIGN</h1>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Agency-Grade Edition</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+            <a href="#" class="hover:text-primary-600 transition-colors">সেবা সমূহ</a>
+            <a href="#" class="hover:text-primary-600 transition-colors">ফি ও কর</a>
+            <a href="#" class="hover:text-primary-600 transition-colors">নোটিশ</a>
+            <a href="#" class="hover:text-primary-600 transition-colors">যোগাযোগ</a>
+            <button class="btn-stripe">আবেদন শুরু করুন</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section: Stripe-Inspired -->
+    <section class="max-w-7xl mx-auto px-8 pt-20 pb-32 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+            <h2 class="text-6xl headline-300 leading-[1.05] mb-8">
+                সড়ক পরিবহন সেবা এখন <br>
+                <span class="text-primary-600 font-bold">সহজ ও আধুনিক।</span>
+            </h2>
+            <p class="text-xl text-slate-500 mb-10 max-w-lg">
+                ড্রাইভিং লাইসেন্স থেকে শুরু করে যানবাহনের ট্যাক্স প্রদান — বিআরটিএ-র সকল সেবা এখন আপনার হাতের মুঠোয়। 
+            </p>
+            <div class="flex gap-4">
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" placeholder="সার্ভিস খুঁজুন..." class="w-full pl-12 pr-4 py-4 card-vercel outline-none focus:ring-2 focus:ring-primary-500/20">
+                    <svg class="w-5 h-5 absolute left-4 top-4.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <button class="btn-stripe px-8">খুঁজুন</button>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="mt-16 flex gap-12">
+                <div>
+                    <p class="text-3xl font-black text-navy">৬০+</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">অনলাইন সেবা</p>
+                </div>
+                <div class="h-10 w-[1px] bg-slate-100"></div>
+                <div>
+                    <p class="text-3xl font-black text-navy">২৪/৭</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">সাপোর্ট</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interactive Service Explorer (The Widget) -->
+        <div class="relative">
+            <div class="card-vercel p-1 bg-slate-50 overflow-hidden relative">
+                <div class="bg-white rounded-lg p-8 shadow-inner">
+                    <h3 class="text-xs font-black text-primary-600 uppercase tracking-widest mb-6">Service Explorer</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-primary-50 border border-primary-100 rounded-xl flex items-center justify-between group cursor-pointer hover:bg-primary-600 hover:text-white transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white rounded-lg shadow-sm flex items-center justify-center text-primary-600">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                </div>
+                                <span class="font-bold">ড্রাইভিং লাইসেন্স (DL)</span>
+                            </div>
+                            <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-100 rounded-xl flex items-center justify-between group cursor-pointer hover:bg-primary-600 hover:text-white transition-all shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-slate-50 rounded-lg flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-white/20">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                </div>
+                                <span class="font-bold">ট্যাক্স টোকেন নবায়ন</span>
+                            </div>
+                            <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-100 rounded-xl flex items-center justify-between group cursor-pointer hover:bg-primary-600 hover:text-white transition-all shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-slate-50 rounded-lg flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-white/20">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <span class="font-bold">ফিটনেস অ্যাপয়েন্টমেন্ট</span>
+                            </div>
+                            <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floaties -->
+            <div class="absolute -top-6 -right-6 w-32 h-32 bg-accent-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+    </section>
+
+    <!-- Feature Grid: Vercel-Inspired -->
+    <section class="max-w-7xl mx-auto px-8 pb-32">
+        <h3 class="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-12 text-center">কেন নতুন বিআরটিএ পোর্টাল?</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="card-vercel p-8">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">দ্রুততম প্রসেসিং</h4>
+                <p class="text-slate-500 text-sm">নতুন সিস্টেমের মাধ্যমে আপনার আবেদন প্রসেসিং হবে আগের চেয়ে ৩০% দ্রুত।</p>
+            </div>
+            <div class="card-vercel p-8">
+                <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">নিরাপদ পেমেন্ট</h4>
+                <p class="text-slate-500 text-sm">বিকাশ, নগদ ও রকেট সহ যেকোনো কার্ডের মাধ্যমে ফি প্রদান করুন নিশ্চিন্তে।</p>
+            </div>
+            <div class="card-vercel p-8">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold mb-4">স্বচ্ছ ট্র্যাকিং</h4>
+                <p class="text-slate-500 text-sm">আপনার আবেদনের বর্তমান অবস্থা যেকোনো সময় রিয়েল-টাইমে ট্র্যাক করুন।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy pt-20 pb-10 text-white">
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <img src="https://brta.gov.bd/themes/pms_default/images/logo.png" class="h-10 grayscale brightness-200 mb-6" alt="">
+                <h2 class="text-2xl font-black mb-4">বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ</h2>
+                <p class="text-slate-400 max-w-sm">সড়ক পরিবহনে শৃঙ্খলা ও শৃঙ্খলা আনয়নে আমরা কাজ করছি নিরন্তর। নিরাপদ সড়ক আমাদের অঙ্গীকার।</p>
+            </div>
+            <div>
+                <h5 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-6">দ্রুত লিঙ্ক</h5>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">সেবা সমূহ</a></li>
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">ফি ও কর</a></li>
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">নোটিশ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-6">সাপোর্ট</h5>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">FAQ</a></li>
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">যোগাযোগ</a></li>
+                    <li><a href="#" class="hover:text-primary-400 transition-colors">অভিযোগ (GRS)</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 pt-8 border-t border-white/5 flex flex-col md:row items-center justify-between gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">
+            <p>© ২০২৬ বিআরটিএ, সর্বস্বত্ব সংরক্ষিত</p>
+            <div class="flex items-center gap-4 opacity-40">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Government_Seal_of_Bangladesh.svg" class="h-6" alt="">
+                <span>a2i Technical Support</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
